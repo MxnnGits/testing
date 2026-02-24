@@ -1,0 +1,120 @@
+/* Outlets Grid */
+.outlets {
+  background: var(--color-gray-900);
+}
+
+.outlets h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.outlets__subtitle {
+  text-align: center;
+  color: var(--color-gray-500);
+  margin-bottom: 3rem;
+  font-size: 0.95rem;
+}
+
+.outlets__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.outlet-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  aspect-ratio: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition-normal);
+}
+
+.outlet-item:hover {
+  border-color: rgba(31, 64, 237, 0.4);
+}
+
+.outlet-item__logo {
+  max-width: 70%;
+  max-height: 55%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.6;
+  transition: filter var(--transition-normal), opacity var(--transition-normal);
+}
+
+/* Text-based outlet name */
+.outlet-item__name {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: 0.82rem;
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-white);
+  opacity: 0.6;
+  text-align: center;
+  padding: 0.5rem;
+  transition: opacity var(--transition-normal), filter var(--transition-normal);
+  line-height: 1.2;
+}
+
+.outlet-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 64, 237, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  border-radius: var(--radius-md);
+}
+
+.outlet-item__overlay span {
+  font-weight: var(--font-weight-bold);
+  font-size: 0.9rem;
+  color: var(--color-white);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.outlet-item:hover .outlet-item__logo,
+.outlet-item:hover .outlet-item__name {
+  filter: blur(4px);
+  opacity: 0.3;
+}
+
+.outlet-item:hover .outlet-item__overlay {
+  opacity: 1;
+}
+
+.outlets__more-wrapper {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.outlets__more {
+  color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+  .outlets__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .outlets__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .outlets__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

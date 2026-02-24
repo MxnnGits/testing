@@ -1,0 +1,18 @@
+/* Final CTA Section */
+.cta-final {
+  text-align: center;
+  background: linear-gradient(165deg, var(--color-black) 0%, #0d1847 50%, var(--color-blue) 100%);
+  padding: clamp(5rem, 10vw, 9rem) 0;
+}
+
+.cta-final h2 {
+  margin-bottom: 2.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--color-white);
+}
+
+.cta-final .btn-group {
+  justify-content: center;
+}

@@ -1,0 +1,312 @@
+/* Infographic: Global Exposure (floating brand logos orbiting) */
+.infographic {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Global Exposure Infographic --- */
+.infographic--exposure {
+  min-height: 350px;
+}
+
+.infographic__center {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-blue-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  z-index: 2;
+  box-shadow: 0 0 40px rgba(31, 64, 237, 0.4);
+  position: relative;
+}
+
+.infographic__orbit {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.infographic__orbit--outer {
+  width: 340px;
+  height: 340px;
+}
+
+.infographic__dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  font-size: 0.6rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  opacity: 0.8;
+  overflow: hidden;
+}
+
+.infographic__dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  padding: 6px;
+}
+
+/* Orbiting positions */
+.infographic__dot:nth-child(1) { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.infographic__dot:nth-child(2) { top: 50%; right: 0; transform: translate(50%, -50%); }
+.infographic__dot:nth-child(3) { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+.infographic__dot:nth-child(4) { top: 50%; left: 0; transform: translate(-50%, -50%); }
+.infographic__dot:nth-child(5) { top: 15%; right: 10%; transform: translate(50%, -50%); }
+.infographic__dot:nth-child(6) { bottom: 15%; left: 10%; transform: translate(-50%, 50%); }
+
+/* Pulse animation for center */
+.feature.is-visible .infographic__center {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 40px rgba(31, 64, 237, 0.4); }
+  50% { box-shadow: 0 0 60px rgba(31, 64, 237, 0.7); }
+}
+
+/* Float animation for dots */
+.feature.is-visible .infographic__dot {
+  animation: float-dot 4s ease-in-out infinite;
+}
+
+.feature.is-visible .infographic__dot:nth-child(odd) {
+  animation-delay: -1s;
+}
+
+.feature.is-visible .infographic__dot:nth-child(even) {
+  animation-delay: -2.5s;
+}
+
+@keyframes float-dot {
+  0%, 100% { transform: translate(var(--tx, 0), var(--ty, 0)) scale(1); }
+  50% { transform: translate(var(--tx, 0), calc(var(--ty, 0) - 8px)) scale(1.05); }
+}
+
+/* Orbit rotation */
+.feature.is-visible .infographic__orbit {
+  animation: orbit-rotate 25s linear infinite;
+}
+
+.feature.is-visible .infographic__orbit--outer {
+  animation-direction: reverse;
+  animation-duration: 35s;
+}
+
+@keyframes orbit-rotate {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Connection lines */
+.infographic__line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(31, 64, 237, 0.5) 0%, transparent 100%);
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.feature.is-visible .infographic__line {
+  animation: line-draw 1s ease-out forwards;
+}
+
+@keyframes line-draw {
+  to { opacity: 0.6; }
+}
+
+
+/* --- AI Visibility Infographic --- */
+.infographic--ai {
+  min-height: 350px;
+}
+
+.ai-mockup {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-mockup__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+}
+
+.ai-mockup__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.ai-mockup__text {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--color-gray-300);
+}
+
+.ai-mockup__highlight {
+  background: rgba(31, 64, 237, 0.2);
+  color: var(--color-blue-light);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-weight: var(--font-weight-bold);
+}
+
+.ai-mockup__typing {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-blue-light);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+}
+
+.feature.is-visible .ai-mockup__typing {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Text reveal animation */
+.ai-mockup__text span {
+  opacity: 0;
+  display: inline;
+}
+
+.feature.is-visible .ai-mockup__text span {
+  animation: text-reveal 0.05s ease forwards;
+}
+
+.feature.is-visible .ai-mockup__text span:nth-child(1) { animation-delay: 0.3s; }
+.feature.is-visible .ai-mockup__text span:nth-child(2) { animation-delay: 0.35s; }
+.feature.is-visible .ai-mockup__text span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes text-reveal {
+  to { opacity: 1; }
+}
+
+
+/* --- Credibility / Editorial Infographic --- */
+.infographic--credibility {
+  min-height: 350px;
+}
+
+.editorial-stack {
+  position: relative;
+  width: 280px;
+  height: 300px;
+}
+
+.editorial-card {
+  position: absolute;
+  width: 240px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  transition: transform var(--transition-slow);
+}
+
+.editorial-card:nth-child(1) {
+  top: 0;
+  left: 0;
+  z-index: 3;
+}
+
+.editorial-card:nth-child(2) {
+  top: 35px;
+  left: 25px;
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.editorial-card:nth-child(3) {
+  top: 70px;
+  left: 50px;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+.feature.is-visible .editorial-card:nth-child(1) {
+  animation: card-float 3s ease-in-out infinite;
+}
+
+.feature.is-visible .editorial-card:nth-child(2) {
+  animation: card-float 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.editorial-card__brand {
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-card__badge {
+  font-size: 0.65rem;
+  background: rgba(31, 64, 237, 0.15);
+  color: var(--color-blue-light);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+}
+
+.editorial-card__title {
+  font-size: 0.82rem;
+  color: var(--color-gray-500);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .ai-mockup {
+    width: 100%;
+    max-width: 360px;
+  }
+  .editorial-stack {
+    margin: 0 auto;
+  }
+}

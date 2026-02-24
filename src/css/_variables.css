@@ -1,0 +1,37 @@
+:root {
+  /* Colors */
+  --color-white: #ffffff;
+  --color-blue: #1F40ED;
+  --color-blue-dark: #1832BD;
+  --color-blue-light: #4A66F1;
+  --color-black: #0A0A0A;
+  --color-gray-100: #F5F5F7;
+  --color-gray-200: #E5E5EA;
+  --color-gray-300: #D1D1D6;
+  --color-gray-500: #8E8E93;
+  --color-gray-700: #48484A;
+  --color-gray-900: #1C1C1E;
+
+  /* Typography */
+  --font-primary: 'Apple Garamond', Garamond, 'Baskerville Old Face', 'Times New Roman', serif;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  --letter-spacing: -0.03em;
+
+  /* Spacing */
+  --section-padding: clamp(4rem, 8vw, 8rem);
+  --container-max: 1280px;
+  --container-padding: clamp(1.25rem, 3vw, 3rem);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.6s ease;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}

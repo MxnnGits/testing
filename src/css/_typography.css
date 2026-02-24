@@ -1,0 +1,48 @@
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing);
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  line-height: 1.25;
+}
+
+p {
+  line-height: 1.65;
+  color: var(--color-gray-300);
+}
+
+.subheading-top {
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-blue-light);
+  margin-bottom: 1rem;
+}
+
+.subline {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  color: var(--color-gray-500);
+  margin-top: 1.5rem;
+}

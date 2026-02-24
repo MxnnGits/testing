@@ -1,0 +1,137 @@
+/* Featured Logos Section */
+.featured {
+  background: var(--color-black);
+  text-align: center;
+}
+
+.featured h2 {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  color: var(--color-white);
+}
+
+.featured__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem 3rem;
+  margin-bottom: 2rem;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.featured__logo-item {
+  height: 30px;
+  opacity: 0.6;
+  filter: brightness(0) invert(1);
+  transition: opacity var(--transition-normal);
+}
+
+.featured__logo-item:hover {
+  opacity: 1;
+}
+
+/* Text-based logo fallback */
+.featured__logo-text {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.15rem;
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-white);
+  opacity: 0.5;
+  transition: opacity var(--transition-normal);
+  white-space: nowrap;
+}
+
+.featured__logo-text:hover {
+  opacity: 0.9;
+}
+
+.featured .subline {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Client Carousel / Marquee */
+.clients {
+  padding: 3rem 0;
+  background: var(--color-black);
+  overflow: hidden;
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0;
+}
+
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-black), transparent);
+}
+
+.marquee::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-black), transparent);
+}
+
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 35s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track img {
+  height: 28px;
+  opacity: 0.5;
+  filter: brightness(0) invert(1);
+  transition: opacity var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.marquee__track img:hover {
+  opacity: 0.85;
+}
+
+/* Text-based marquee items */
+.marquee__item {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: 1rem;
+  color: var(--color-white);
+  opacity: 0.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.marquee__item:hover {
+  opacity: 0.7;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

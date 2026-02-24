@@ -1,0 +1,87 @@
+/* About Section */
+.about {
+  text-align: center;
+  background: var(--color-gray-900);
+}
+
+.about h2 {
+  max-width: 800px;
+  margin: 0 auto 1.25rem;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+/* Feature Sections (Exposure, AI, Credibility) */
+.feature {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature--alt {
+  background: var(--color-gray-900);
+}
+
+.feature__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.feature--reverse .feature__grid {
+  direction: rtl;
+}
+
+.feature--reverse .feature__grid > * {
+  direction: ltr;
+}
+
+.feature__content {
+  max-width: 520px;
+}
+
+.feature__heading {
+  margin-bottom: 1.25rem;
+  color: var(--color-white);
+}
+
+.feature__description {
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.feature__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 350px;
+}
+
+@media (max-width: 900px) {
+  .feature__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .feature--reverse .feature__grid {
+    direction: ltr;
+  }
+
+  .feature__content {
+    max-width: 100%;
+  }
+
+  .feature__content .btn-group {
+    justify-content: center;
+  }
+
+  .feature__visual {
+    min-height: 280px;
+  }
+}
